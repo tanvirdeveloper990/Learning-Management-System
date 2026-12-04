@@ -1,0 +1,342 @@
+@extends('layouts.app')
+@section('title', \App\Helpers\TranslateHelper::translate('Login'))
+
+@section('content')
+<style>
+    .auth-section {
+        background: linear-gradient(160deg, #eaf1ff 0%, #f3ecff 45%, #fdf1f7 100%);
+        padding: 60px 0;
+        min-height: 85vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .auth-blob {
+        position: absolute;
+        border-radius: 50%;
+        opacity: .55;
+        filter: blur(2px);
+        animation: floatBlob 6s ease-in-out infinite;
+        pointer-events: none;
+        z-index: 0;
+    }
+    .auth-blob--1 { width: 90px; height: 90px; background: #bfdbfe; top: 8%; left: 8%; animation-delay: 0s; }
+    .auth-blob--2 { width: 60px; height: 60px; background: #fbcfe8; top: 15%; right: 10%; animation-delay: 1s; }
+    .auth-blob--3 { width: 70px; height: 70px; background: #ddd6fe; bottom: 12%; left: 12%; animation-delay: 2s; }
+    .auth-blob--4 { width: 50px; height: 50px; background: #bbf7d0; bottom: 18%; right: 8%; animation-delay: 1.5s; }
+    .auth-emoji {
+        position: absolute;
+        font-size: 1.8rem;
+        opacity: .85;
+        animation: floatBlob 5s ease-in-out infinite;
+        pointer-events: none;
+        z-index: 0;
+    }
+    .auth-emoji--1 { top: 10%; left: 18%; animation-delay: .3s; }
+    .auth-emoji--2 { top: 20%; right: 18%; animation-delay: 1.2s; }
+    .auth-emoji--3 { bottom: 22%; left: 20%; animation-delay: .8s; }
+    .auth-emoji--4 { bottom: 10%; right: 20%; animation-delay: 1.8s; }
+
+    @keyframes floatBlob {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-16px); }
+    }
+
+    .auth-card {
+        background: #fff;
+        border-radius: 28px;
+        box-shadow: 0 20px 50px rgba(79, 70, 229, .12);
+        padding: 44px 40px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .auth-icon-badge {
+        width: 74px;
+        height: 74px;
+        margin: 0 auto 16px;
+        border-radius: 22px;
+        background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.1rem;
+        box-shadow: 0 10px 24px rgba(37, 99, 235, .3);
+    }
+
+    .auth-title {
+        font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+        font-weight: 800;
+        font-size: 1.5rem;
+        color: #1f2937;
+        text-align: center;
+        margin-bottom: 6px;
+    }
+
+    .auth-subtitle {
+        font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+        text-align: center;
+        color: #6b7280;
+        font-size: .9rem;
+        margin-bottom: 28px;
+    }
+
+    .form-label {
+        font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+        font-weight: 700;
+        font-size: .88rem;
+        color: #374151;
+        margin-bottom: 6px;
+    }
+
+    .form-control {
+        border: 2px solid #eef0f5;
+        background: #f9fafc;
+        border-radius: 14px;
+        padding: 12px 14px;
+        font-size: .92rem;
+        transition: all .2s ease;
+    }
+    .form-control:focus {
+        border-color: #2563eb;
+        background: #fff;
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, .1);
+    }
+
+    .input-group-icon { position: relative; }
+    .input-group-icon .form-control { padding-left: 44px; }
+    .input-group-icon i.field-icon {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #9ca3af;
+        z-index: 5;
+        font-size: .92rem;
+    }
+
+    .toggle-eye {
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        color: #9ca3af;
+        z-index: 5;
+        background: none;
+        border: none;
+        padding: 4px;
+    }
+    .toggle-eye:hover { color: #2563eb; }
+
+        .btn-auth {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            color: #fff;
+            font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            border-radius: 50px;
+            padding: 13px;
+            border: none;
+            box-shadow: 0 10px 24px rgba(37, 99, 235, .28);
+            transition: transform .18s ease, box-shadow .18s ease;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    .btn-auth:hover {
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 14px 30px rgba(37, 99, 235, .36);
+    }
+    .btn-auth:active { transform: translateY(0); }
+    .btn-auth:disabled { opacity: .7; cursor: not-allowed; transform: none; }
+
+    .auth-link {
+        color: #2563eb;
+        font-weight: 700;
+        text-decoration: none;
+        font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+    }
+    .auth-link:hover { color: #7c3aed; text-decoration: underline; }
+
+    .form-check-input:checked {
+        background-color: #2563eb;
+        border-color: #2563eb;
+    }
+    .form-check-input:focus {
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+        border-color: #2563eb;
+    }
+    .form-check-label {
+        font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+        font-size: .84rem;
+        color: #4b5563;
+    }
+
+    .alert-custom-error {
+        background: #fef2f2;
+        border-left: 4px solid #ef4444;
+        color: #7f1d1d;
+        border-radius: 12px;
+        padding: 14px 16px;
+        font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+    }
+
+    .footer-note {
+        font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+    }
+    .footer-note a {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: 600;
+    }
+    .footer-note a:hover { text-decoration: underline; }
+
+    p.text-center.mt-4,
+    p.text-center.mb-0 {
+        font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+    }
+
+    @media (max-width: 480px) {
+        .auth-card { padding: 34px 24px; border-radius: 22px; }
+        .auth-emoji, .auth-blob { display: none; }
+    }
+</style>
+
+<section class="auth-section">
+
+    {{-- Decorative floating shapes --}}
+    <div class="auth-blob auth-blob--1"></div>
+    <div class="auth-blob auth-blob--2"></div>
+    <div class="auth-blob auth-blob--3"></div>
+    <div class="auth-blob auth-blob--4"></div>
+    <div class="auth-emoji auth-emoji--1">📚</div>
+    <div class="auth-emoji auth-emoji--2">✨</div>
+    <div class="auth-emoji auth-emoji--3">🎓</div>
+    <div class="auth-emoji auth-emoji--4">🏆</div>
+
+    <div class="container" style="position:relative; z-index:2;">
+        <div class="row justify-content-center">
+            <div class="col-lg-5 col-md-7 col-sm-8">
+                <div class="auth-card">
+
+                    <div class="auth-icon-badge">🎓</div>
+
+                    <h2 class="auth-title">আবার স্বাগতম!</h2>
+                    <p class="auth-subtitle">ফোন নম্বর অথবা ইমেইল দিয়ে লগইন করো</p>
+
+                    @if($errors->any())
+                    <div class="alert alert-custom-error alert-dismissible fade show mb-4" role="alert">
+                        <ul class="mb-0 ps-3">
+                            @foreach ($errors->all() as $error)
+                            <li class="small">{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    @endif
+
+                    <form action="{{ route('login') }}" method="POST" id="loginForm">
+                        @csrf
+
+                        {{-- ✅ FIX: একটাই field — phone বা email, যেকোনো একটা দিলেই হবে (name="login") --}}
+                        <div class="mb-3">
+                            <label for="login" class="form-label">মোবাইল নম্বর অথবা ইমেইল</label>
+                            <div class="input-group-icon">
+                                <i class="fas fa-user field-icon"></i>
+                                <input type="text"
+                                    class="form-control @error('login') is-invalid @enderror"
+                                    id="login" name="login"
+                                    placeholder="মোবাইল নম্বর অথবা ইমেইল দিন"
+                                    value="{{ old('login') }}"
+                                    required autofocus>
+                            </div>
+                            @error('login')
+                            <div class="text-danger small mt-1">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">পাসওয়ার্ড</label>
+                            <div class="input-group-icon position-relative">
+                                <i class="fas fa-lock field-icon"></i>
+                                <input type="password"
+                                    class="form-control @error('password') is-invalid @enderror"
+                                    id="password" name="password"
+                                    placeholder="তোমার পাসওয়ার্ড লিখো"
+                                    required style="padding-right:42px;">
+                                <button type="button" class="toggle-eye" id="togglePassword">
+                                    <i class="fas fa-eye" id="eyeIcon"></i>
+                                </button>
+                            </div>
+                            @error('password')
+                            <div class="text-danger small mt-1">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="remember" name="remember"
+                                    {{ old('remember') ? 'checked' : '' }}>
+                                <label class="form-check-label" for="remember">মনে রাখো</label>
+                            </div>
+                            <a href="{{ route('phone.forgot') }}" class="auth-link small">
+                                পাসওয়ার্ড ভুলে গেছো?
+                            </a>
+                        </div>
+
+                        <button type="submit" class="btn btn-auth w-100" id="loginBtn">
+                            <span id="loginBtnText">লগ ইন করো</span>
+                        </button>
+
+                        <p class="text-center mt-4 text-muted small mb-0">
+                            অ্যাকাউন্ট নেই?
+                            <a href="{{ route('register') }}" class="auth-link">রেজিস্ট্রেশন করো</a>
+                        </p>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@endsection
+
+@section('script')
+<script>
+    const togglePassword = document.querySelector('#togglePassword');
+    const passwordInput = document.querySelector('#password');
+    const eyeIcon = document.querySelector('#eyeIcon');
+
+    if (togglePassword && passwordInput && eyeIcon) {
+        togglePassword.addEventListener('click', function(e) {
+            e.preventDefault();
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            eyeIcon.classList.toggle('fa-eye');
+            eyeIcon.classList.toggle('fa-eye-slash');
+        });
+    }
+
+    const loginForm = document.getElementById('loginForm');
+    const loginBtn = document.getElementById('loginBtn');
+    const loginBtnText = document.getElementById('loginBtnText');
+
+    if (loginForm && loginBtn) {
+        loginForm.addEventListener('submit', function() {
+            loginBtn.disabled = true;
+            loginBtnText.textContent = "লগ ইন হচ্ছে...";
+        });
+    }
+
+    setTimeout(function() {
+        const alerts = document.querySelectorAll('[role="alert"]');
+        alerts.forEach(alert => alert.classList.remove('show'));
+    }, 5000);
+</script>
+@endsection
