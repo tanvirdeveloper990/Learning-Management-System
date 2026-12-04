@@ -1,0 +1,47 @@
+User-agent: *
+Allow: /
+
+# Admin / Auth / Account (private areas) - block from indexing
+Disallow: /admin
+Disallow: /admin/*
+Disallow: /dashboard
+Disallow: /settings
+Disallow: /profile
+Disallow: /profile/*
+Disallow: /password/*
+Disallow: /password-update
+Disallow: /wishlist/*
+Disallow: /order/*
+Disallow: /my-ebooks
+Disallow: /my-ebooks/*
+Disallow: /my-shop-orders
+Disallow: /my-shop-orders/*
+Disallow: /my-courses
+Disallow: /my-courses/*
+Disallow: /levels
+Disallow: /sales-products
+Disallow: /sales-earning
+Disallow: /sales-withdrawal-history
+Disallow: /level-withdrawal
+Disallow: /checkout
+Disallow: /pay
+Disallow: /pay-via-ajax
+Disallow: /ipn
+Disallow: /fail
+Disallow: /cancel
+Disallow: /cmd
+Disallow: /refresh-csrf-token
+Disallow: /register-phone
+Disallow: /register-phone/*
+Disallow: /forgot-password-phone
+Disallow: /forgot-password-phone/*
+Disallow: /login
+Disallow: /register
+Disallow: /vendor/*
+Disallow: /affiliate-login
+Disallow: /*?*
+
+# Allow important query-based product/category filter pages to still be crawled if needed
+Allow: /products?*
+
+Sitemap: https://ronimathcare.com/sitemap.xml
